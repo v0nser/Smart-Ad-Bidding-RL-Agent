@@ -1,0 +1,31 @@
+{
+  "name": "smart-ad-bidding-nodejs",
+  "version": "1.0.0",
+  "description": "Node.js integration examples for Smart Ad-Bidding RL System",
+  "main": "express-server.js",
+  "scripts": {
+    "start": "node express-server.js",
+    "dev": "nodemon express-server.js",
+    "test": "node test-integration.js",
+    "demo": "node demo-scenarios.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "reinforcement-learning",
+    "ad-bidding",
+    "machine-learning",
+    "nodejs",
+    "express",
+    "api"
+  ],
+  "author": "Smart Ad-Bidding Team",
+  "license": "MIT"
+}

@@ -1,0 +1,41 @@
+# Prometheus configuration for Smart Ad-Bidding RL System
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # RL API monitoring
+  - job_name: 'rl-api'
+    static_configs:
+      - targets: ['rl-api:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  # Express server monitoring
+  - job_name: 'express-server'
+    static_configs:
+      - targets: ['express-server:3000']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  # Nginx monitoring
+  - job_name: 'nginx'
+    static_configs:
+      - targets: ['nginx:80']
+    metrics_path: '/nginx_status'
+    scrape_interval: 30s
+
+  # Redis monitoring
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+    scrape_interval: 30s

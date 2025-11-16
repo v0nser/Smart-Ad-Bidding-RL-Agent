@@ -1,0 +1,54 @@
+# Simple Docker Compose for Smart Ad-Bidding RL System (No Redis)
+
+services:
+  # RL API Service
+  rl-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smart-ad-rl-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./models:/app/models:ro  # Mount trained models as read-only
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - ad-bidding-network
+
+  # Node.js Express Server
+  express-server:
+    build:
+      context: ./examples/nodejs-integration
+      dockerfile: Dockerfile
+    container_name: smart-ad-express-server
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - RL_API_URL=http://rl-api:8000
+      - PORT=3000
+    depends_on:
+      rl-api:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - ad-bidding-network
+
+networks:
+  ad-bidding-network:
+    driver: bridge
